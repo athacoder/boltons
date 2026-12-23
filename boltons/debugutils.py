@@ -135,7 +135,6 @@ def trace_print_hook(event, label, obj, attr_name,
             tmpl += ' -> %s'
             fargs += (brief_repr(result),)
     print(tmpl % fargs)
-    return
 
 
 def wrap_trace(obj, hook=trace_print_hook,

@@ -103,7 +103,6 @@ def pdb_on_exception(limit=100):
         pdb.post_mortem(exc_tb)
 
     sys.excepthook = pdb_excepthook
-    return
 
 _repr_obj = Repr()
 _repr_obj.maxstring = 50

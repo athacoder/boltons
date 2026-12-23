@@ -153,7 +153,6 @@ class LRI(dict):
         for (key, val) in self._get_flattened_ll():
             print(key, val)
         print('***')
-        return
 
     def _get_flattened_ll(self):
         flattened_list = []
@@ -230,7 +229,6 @@ class LRI(dict):
             else:
                 link[VALUE] = value
             super().__setitem__(key, value)
-        return
 
     def __getitem__(self, key):
         with self._lock:
@@ -310,7 +308,6 @@ class LRI(dict):
                         setitem(k, v)
             for k in F:
                 setitem(k, F[k])
-            return
 
     def __ior__(self, other):
         self.update(other)
@@ -417,8 +414,6 @@ def make_cache_key(args, kwargs, typed=False,
     .. _hashable: https://docs.python.org/2/glossary.html#term-hashable
     """
 
-    # key = [func_name] if func_name else []
-    # key.extend(args)
     key = list(args)
     if kwargs:
         sorted_items = sorted(kwargs.items())
@@ -713,7 +708,6 @@ class ThresholdCounter:
             self._count_map = {k: v for k, v in self._count_map.items()
                                     if sum(v) > self._cur_bucket}
             self._cur_bucket += 1
-        return
 
     def elements(self):
         """Return an iterator of all the common elements tracked by the
@@ -804,7 +798,7 @@ class ThresholdCounter:
         if iterable is not None:
             if callable(getattr(iterable, 'items', None)):
                 for key, count in iterable.items():
-                    for i in range(count):
+                    for _ in range(count):
                         self.add(key)
             else:
                 for key in iterable:

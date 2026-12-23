@@ -79,7 +79,7 @@ def _do_iteritems(target_dict):
 
 
 def _do_iterkeys(target_dict):
-    [_ for _ in target_dict.iterkeys()]
+    list(target_dict.iterkeys())
 
 
 def _do_multi_iteritems(target_dict):

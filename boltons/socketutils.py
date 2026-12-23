@@ -572,7 +572,6 @@ class BufferedSocket:
                 self.rbuf_unconsumed = self.rbuf
                 self.sbuf[:] = []
                 self.sock.close()
-        return
 
     def shutdown(self, how):
         """Convenience method which passes through to the wrapped socket's

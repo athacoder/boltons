@@ -189,7 +189,6 @@ def split_iter(src, sep=None, maxsplit=None):
 
     if cur_group or sep is not None:
         yield cur_group
-    return
 
 
 def lstrip(iterable, strip_value=None):
@@ -246,7 +245,7 @@ def rstrip_iter(iterable, strip_value=None):
     iterator = iter(iterable)
     for i in iterator:
         if i == strip_value:
-            cache = list()
+            cache = []
             cache.append(i)
             broken = False
             for i in iterator:
@@ -357,7 +356,6 @@ def chunked_iter(src, size, **kw):
         if lc < size and do_fill:
             cur_chunk[lc:] = [fill_val] * (size - lc)
         yield postprocess(cur_chunk)
-    return
 
 
 def chunked_filter(src, size, key=None):
@@ -391,7 +389,6 @@ def chunked_filter(src, size, key=None):
         for item, keep in zip(chunk, allowed):
             if keep:
                 yield item
-    return
 
 
 def chunk_ranges(input_size, chunk_size, input_offset=0, overlap_size=0, align=False):
@@ -718,7 +715,6 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
             cur *= factor
         if cur > stop:
             cur = stop
-    return
 
 
 def bucketize(src, key=bool, value_transform=None, key_filter=None):
@@ -909,7 +905,6 @@ def unique_iter(src, key=None):
         if k not in seen:
             seen.add(k)
             yield i
-    return
 
 
 def redundant(src, key=None, groups=False):
@@ -1497,11 +1492,6 @@ def research(root, query=lambda p, k, v: True, reraise=False, enter=default_ente
     return ret
 
 
-# TODO: recollect()
-# TODO: refilter()
-# TODO: reiter()
-
-
 # GUID iterators: 10x faster and somewhat more compact than uuid.
 
 class GUIDerator:
@@ -1541,7 +1531,6 @@ class GUIDerator:
                               socket.gethostname() or '<nohostname>',
                               str(time.time()),
                               os.urandom(6).hex()])
-        return
 
     def __iter__(self):
         return self

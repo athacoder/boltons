@@ -313,7 +313,6 @@ class OrderedMultiDict(dict):
                 self_add(k, v)
         for k in F:
             self[k] = F[k]
-        return
 
     def update_extend(self, E, **F):
         """Add items from a dictionary, iterable, and/or keyword

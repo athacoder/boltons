@@ -552,7 +552,7 @@ class MultiFileReader:
                     callable(getattr(f, 'seek', None)) for f in fileobjs]):
             raise TypeError('MultiFileReader expected file-like objects'
                             ' with .read() and .seek()')
-        if all([is_text_fileobj(f) for f in fileobjs]):
+        if all(is_text_fileobj(f) for f in fileobjs):
             # codecs.open and io.TextIOBase
             self._joiner = ''
         elif any(is_text_fileobj(f) for f in fileobjs):

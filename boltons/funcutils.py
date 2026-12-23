@@ -224,7 +224,7 @@ def partial_ordering(cls):
     >>> c > a
     False
     """
-    def __lt__(self, other): return self <= other and not self >= other
+    def __lt__(self, other): return self <= other and self < other
     def __gt__(self, other): return self >= other and self > other
     def __eq__(self, other): return self >= other and self <= other
 

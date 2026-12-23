@@ -147,7 +147,6 @@ class BarrelList(list):
                 list_idx, rel_idx = self._translate_index(index)
             self.lists[list_idx].insert(rel_idx, item)
             self._balance_list(list_idx)
-        return
 
     def append(self, item):
         self.lists[-1].append(item)

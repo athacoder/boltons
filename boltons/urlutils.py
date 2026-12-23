@@ -908,7 +908,6 @@ def parse_url(url_text):
     ['_netloc_sep', 'authority', 'family', 'fragment', 'host', 'password', 'path', 'port', 'query', 'scheme', 'username']
     """
     url_text = str(url_text)
-    # raise TypeError('parse_url expected text, not %r' % url_str)
     um = _URL_RE.match(url_text)
     try:
         gs = um.groupdict()

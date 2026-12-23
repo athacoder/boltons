@@ -588,7 +588,6 @@ class BufferedSocket:
         with self._recv_lock:
             with self._send_lock:
                 self.sock.shutdown(how)
-        return
 
     # end BufferedSocket
 

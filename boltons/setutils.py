@@ -202,7 +202,6 @@ class IndexedSet(MutableSet):
             dint[1] = stop
         else:
             dints.insert(int_idx, cand_int)
-        return
 
     def _bulk_discard(self, to_remove):
         """Remove many items in a single O(n) pass.

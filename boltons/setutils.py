@@ -956,7 +956,7 @@ class _ComplementSet:
 
     def difference_update(self, other):
         try:
-            self -= other
+            self.__isub__(other)
         except NotImplementedError:
             raise TypeError('argument must be another set or complement(set)')
 

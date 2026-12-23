@@ -513,8 +513,8 @@ class URL:
                 self.host = self.host.decode("idna")
 
         self.port = ud['port']
-        self.path_parts = tuple([unquote(p) if '%' in p else p for p
-                                 in (ud['path'] or _e).split('/')])
+        self.path_parts = tuple(unquote(p) if '%' in p else p for p
+                                in (ud['path'] or _e).split('/'))
         self._query = ud['query'] or _e
         self.fragment = (unquote(ud['fragment'])
                          if '%' in (ud['fragment'] or _e) else ud['fragment'] or _e)

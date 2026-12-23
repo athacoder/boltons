@@ -718,7 +718,6 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
             cur *= factor
         if cur > stop:
             cur = stop
-    return
 
 
 def bucketize(src, key=bool, value_transform=None, key_filter=None):

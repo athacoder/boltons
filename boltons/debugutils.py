@@ -247,7 +247,6 @@ def wrap_trace(obj, hook=trace_print_hook,
         type(obj).__delattr__(obj, attr_name)
         if do_del:
             hook('del', label, obj, attr_name, (), {})
-        return
 
     attrs = {}
     for attr_name in dir(obj):

@@ -484,7 +484,6 @@ class ContextualCallpoint(Callpoint):
         post_lines = [DL(self.module_path, ln, module_globals)
                       for ln in range(lineno + 1, lineno + 1 + pivot)]
         self.post_lines[:] = post_lines
-        return
 
     def _populate_local_reprs(self, f_locals):
         local_reprs = self.local_reprs

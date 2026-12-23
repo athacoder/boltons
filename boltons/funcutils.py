@@ -774,7 +774,6 @@ class FunctionBuilder:
 
         if kw:
             raise TypeError('unexpected kwargs: %r' % kw.keys())
-        return
 
     # def get_argspec(self):  # TODO
 

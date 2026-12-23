@@ -486,7 +486,6 @@ class AtomicSaver:
                     os.unlink(self.part_path)
                 except Exception:
                     pass  # avoid masking original error
-        return
 
 
 def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_depth=None):

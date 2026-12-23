@@ -1541,7 +1541,6 @@ class GUIDerator:
                               socket.gethostname() or '<nohostname>',
                               str(time.time()),
                               os.urandom(6).hex()])
-        return
 
     def __iter__(self):
         return self

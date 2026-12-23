@@ -548,8 +548,8 @@ class MultiFileReader:
     """
 
     def __init__(self, *fileobjs):
-        if not all([callable(getattr(f, 'read', None)) and
-                    callable(getattr(f, 'seek', None)) for f in fileobjs]):
+        if not all(callable(getattr(f, 'read', None)) and
+                   callable(getattr(f, 'seek', None)) for f in fileobjs):
             raise TypeError('MultiFileReader expected file-like objects'
                             ' with .read() and .seek()')
         if all(is_text_fileobj(f) for f in fileobjs):

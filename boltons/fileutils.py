@@ -660,7 +660,6 @@ class DummyFile:
     def seek(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def tell(self):
         if self.closed:

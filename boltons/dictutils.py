@@ -926,7 +926,6 @@ class ManyToMany:
             self.inv = self.__class__((_PAIRING, self))
             if items:
                 self.update(items)
-        return
 
     def get(self, key, default=frozenset()):
         try:

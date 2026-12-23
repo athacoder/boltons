@@ -110,7 +110,7 @@ class IndexedSet(MutableSet):
     :class:`list` and :class:`set` APIs as possible.
     """
     def __init__(self, other=None):
-        self.item_index_map = dict()
+        self.item_index_map = {}
         self.item_list = []
         self.dead_indices = []
         self._compactions = 0
@@ -202,7 +202,6 @@ class IndexedSet(MutableSet):
             dint[1] = stop
         else:
             dints.insert(int_idx, cand_int)
-        return
 
     def _bulk_discard(self, to_remove):
         """Remove many items in a single O(n) pass.
@@ -324,7 +323,6 @@ class IndexedSet(MutableSet):
                     break
             else:
                 yield k
-        return
 
     def intersection(self, *others):
         "intersection(*others) -> get a set with overlap of this and others"
@@ -342,7 +340,6 @@ class IndexedSet(MutableSet):
                     break
             else:
                 yield k
-        return
 
     def difference(self, *others):
         "difference(*others) -> get a new set with elements not in others"
@@ -652,7 +649,7 @@ class _ComplementSet:
 
     def __contains__(self, item):
         if self._included is None:
-            return not item in self._excluded
+            return item not in self._excluded
         return item in self._included
 
     def add(self, item):
@@ -956,7 +953,7 @@ class _ComplementSet:
 
     def difference_update(self, other):
         try:
-            self -= other
+            self.__isub__(other)
         except NotImplementedError:
             raise TypeError('argument must be another set or complement(set)')
 

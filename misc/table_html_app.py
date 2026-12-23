@@ -153,7 +153,6 @@ def ident_ep(data):
 def main():
     rsc = {'data': _DATA}
     gpm = GetParamMiddleware('url')
-    atr = AutoTableRenderer(max_depth=5)
     render_basic = BasicRender()
     app = Application([('/', ident_ep, render_basic),
                        ('/json', ident_ep, render_basic),

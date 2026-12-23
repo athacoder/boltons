@@ -316,7 +316,6 @@ def unquote_to_bytes(string):
     bits = string.split(b'%')
     if len(bits) == 1:
         return string
-    # import pdb;pdb.set_trace()
     res = [bits[0]]
     append = res.append
 
@@ -367,8 +366,6 @@ def register_scheme(text, uses_netloc=None, default_port=None):
         SCHEME_PORT_MAP.pop(text, None)
     elif uses_netloc is not None:
         raise ValueError('uses_netloc expected True, False, or None')
-
-    return
 
 
 def resolve_path_parts(path_parts):
@@ -513,13 +510,12 @@ class URL:
                 self.host = self.host.decode("idna")
 
         self.port = ud['port']
-        self.path_parts = tuple([unquote(p) if '%' in p else p for p
-                                 in (ud['path'] or _e).split('/')])
+        self.path_parts = tuple(unquote(p) if '%' in p else p for p
+                                in (ud['path'] or _e).split('/'))
         self._query = ud['query'] or _e
         self.fragment = (unquote(ud['fragment'])
                          if '%' in (ud['fragment'] or _e) else ud['fragment'] or _e)
         # TODO: possibly use None as marker for empty vs missing
-        return
 
     @classmethod
     def from_parts(cls, scheme=None, host=None, path_parts=(), query_params=(),
@@ -580,9 +576,8 @@ class URL:
 
     @path.setter
     def path(self, path_text):
-        self.path_parts = tuple([unquote(p) if '%' in p else p
-                                 for p in to_unicode(path_text).split('/')])
-        return
+        self.path_parts = tuple(unquote(p) if '%' in p else p
+                                for p in to_unicode(path_text).split('/'))
 
     @property
     def uses_netloc(self):
@@ -648,7 +643,6 @@ class URL:
         if with_case:
             self.scheme = self.scheme.lower()
             self.host = self.host.lower()
-        return
 
     def navigate(self, dest):
         """Factory method that returns a _new_ :class:`URL` based on a given
@@ -808,7 +802,7 @@ class URL:
 
     def __eq__(self, other):
         for attr in self._cmp_attrs:
-            if not getattr(self, attr) == getattr(other, attr, None):
+            if getattr(self, attr) != getattr(other, attr, None):
                 return False
         return True
 
@@ -908,7 +902,6 @@ def parse_url(url_text):
     ['_netloc_sep', 'authority', 'family', 'fragment', 'host', 'password', 'path', 'port', 'query', 'scheme', 'username']
     """
     url_text = str(url_text)
-    # raise TypeError('parse_url expected text, not %r' % url_str)
     um = _URL_RE.match(url_text)
     try:
         gs = um.groupdict()
@@ -1217,7 +1210,6 @@ class OrderedMultiDict(dict):
                 self_add(k, v)
         for k in F:
             self[k] = F[k]
-        return
 
     def update_extend(self, E, **F):
         """Add items from a dictionary, iterable, and/or keyword
@@ -1281,7 +1273,7 @@ class OrderedMultiDict(dict):
         return False
 
     def __ne__(self, other):
-        return not (self == other)
+        return not self.__eq__(other)
 
     def __ior__(self, other):
         self.update(other)

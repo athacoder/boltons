@@ -637,7 +637,6 @@ class DummyFile:
     def flush(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def next(self):
         raise StopIteration()

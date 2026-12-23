@@ -675,7 +675,6 @@ class DummyFile:
     def write(self, string):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def writelines(self, list_of_strings):
         if self.closed:

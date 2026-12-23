@@ -726,5 +726,3 @@ def rotate_file(filename, *, keep: int = 5):
         if not os.path.exists(orig_name):
             continue
         os.rename(orig_name, kept_name)
-
-    return

@@ -189,7 +189,6 @@ def split_iter(src, sep=None, maxsplit=None):
 
     if cur_group or sep is not None:
         yield cur_group
-    return
 
 
 def lstrip(iterable, strip_value=None):

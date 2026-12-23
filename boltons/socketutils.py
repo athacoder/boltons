@@ -480,7 +480,6 @@ class BufferedSocket:
         "Buffer *data* bytes for the next send operation."
         with self._send_lock:
             self.sbuf.append(data)
-        return
 
     # # #
     # # # Passing through some socket basics

@@ -153,7 +153,6 @@ class LRI(dict):
         for (key, val) in self._get_flattened_ll():
             print(key, val)
         print('***')
-        return
 
     def _get_flattened_ll(self):
         flattened_list = []

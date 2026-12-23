@@ -230,7 +230,6 @@ class LRI(dict):
             else:
                 link[VALUE] = value
             super().__setitem__(key, value)
-        return
 
     def __getitem__(self, key):
         with self._lock:

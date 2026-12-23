@@ -65,7 +65,6 @@ def mkdir_p(path):
         if exc.errno == errno.EEXIST and os.path.isdir(path):
             return
         raise
-    return
 
 
 class FilePerms:
@@ -297,7 +296,6 @@ if os.name == 'nt':
                            None, 0, None, None)
         if not res:
             raise OSError(f'failed to replace {dst!r} with {src!r}')
-        return
 
     def atomic_rename(src, dst, overwrite=False):
         "Rename *src* to *dst*, replacing *dst* if *overwrite is True"
@@ -305,7 +303,6 @@ if os.name == 'nt':
             replace(src, dst)
         else:
             os.rename(src, dst)
-        return
 else:
     # wrapper func for cross compat + docs
     def replace(src, dst):
@@ -319,7 +316,6 @@ else:
         else:
             os.link(src, dst)
             os.unlink(src)
-        return
 
 
 _atomic_rename = atomic_rename  # backwards compat
@@ -434,7 +430,6 @@ class AtomicSaver:
             except OSError:
                 self.part_file.close()
                 raise
-        return
 
     def setup(self):
         """Called on context manager entry (the :keyword:`with` statement),
@@ -458,7 +453,6 @@ class AtomicSaver:
         if self.overwrite_part and os.path.lexists(self.part_path):
             os.unlink(self.part_path)
         self._open_part_file()
-        return
 
     def __enter__(self):
         self.setup()
@@ -486,7 +480,6 @@ class AtomicSaver:
                     os.unlink(self.part_path)
                 except Exception:
                     pass  # avoid masking original error
-        return
 
 
 def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_depth=None):
@@ -551,7 +544,6 @@ def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_d
                     continue
                 filename = os.path.join(root, basename)
                 yield filename
-    return
 
 
 def copy_tree(src, dst, symlinks=False, ignore=None):
@@ -637,7 +629,6 @@ class DummyFile:
     def flush(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def next(self):
         raise StopIteration()
@@ -660,7 +651,6 @@ class DummyFile:
     def seek(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def tell(self):
         if self.closed:
@@ -670,17 +660,14 @@ class DummyFile:
     def truncate(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def write(self, string):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def writelines(self, list_of_strings):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def __next__(self):
         raise StopIteration()
@@ -688,7 +675,6 @@ class DummyFile:
     def __enter__(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         return
@@ -726,5 +712,3 @@ def rotate_file(filename, *, keep: int = 5):
         if not os.path.exists(orig_name):
             continue
         os.rename(orig_name, kept_name)
-
-    return

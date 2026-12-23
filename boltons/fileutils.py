@@ -297,7 +297,6 @@ if os.name == 'nt':
                            None, 0, None, None)
         if not res:
             raise OSError(f'failed to replace {dst!r} with {src!r}')
-        return
 
     def atomic_rename(src, dst, overwrite=False):
         "Rename *src* to *dst*, replacing *dst* if *overwrite is True"

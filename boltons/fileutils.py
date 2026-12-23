@@ -458,7 +458,6 @@ class AtomicSaver:
         if self.overwrite_part and os.path.lexists(self.part_path):
             os.unlink(self.part_path)
         self._open_part_file()
-        return
 
     def __enter__(self):
         self.setup()

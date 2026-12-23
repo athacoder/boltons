@@ -680,7 +680,6 @@ class DummyFile:
     def writelines(self, list_of_strings):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def __next__(self):
         raise StopIteration()

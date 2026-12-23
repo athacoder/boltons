@@ -998,7 +998,7 @@ class FunctionBuilder:
                 self.kwonlydefaults.pop(arg_name, None)
         else:
             d_dict.pop(arg_name, None)
-            self.defaults = tuple([d_dict[a] for a in args if a in d_dict])
+            self.defaults = tuple(d_dict[a] for a in args if a in d_dict)
             if arg_name in self.posonlyargs:
                 self.posonlyargs.remove(arg_name)
 

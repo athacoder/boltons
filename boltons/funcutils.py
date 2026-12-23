@@ -224,8 +224,8 @@ def partial_ordering(cls):
     >>> c > a
     False
     """
-    def __lt__(self, other): return self <= other and not self >= other
-    def __gt__(self, other): return self >= other and not self <= other
+    def __lt__(self, other): return self <= other and self < other
+    def __gt__(self, other): return self >= other and self > other
     def __eq__(self, other): return self >= other and self <= other
 
     if not hasattr(cls, '__lt__'): cls.__lt__ = __lt__
@@ -612,7 +612,7 @@ def update_wrapper(wrapper, func, injected=None, expected=None, build_from=None,
     else:
         fb.body = 'return _call(%s)' % invocation_str
 
-    execdict = dict(_call=wrapper, _func=func)
+    execdict = {'_call': wrapper, '_func': func}
     fully_wrapped = fb.get_func(execdict, with_dict=update_dict)
 
     if hide_wrapped and hasattr(fully_wrapped, '__wrapped__'):
@@ -774,7 +774,6 @@ class FunctionBuilder:
 
         if kw:
             raise TypeError('unexpected kwargs: %r' % kw.keys())
-        return
 
     # def get_argspec(self):  # TODO
 
@@ -949,7 +948,7 @@ class FunctionBuilder:
         arg_names = tuple(self.args) + tuple(getattr(self, 'kwonlyargs', ()))
         if only_required:
             defaults_dict = self.get_defaults_dict()
-            arg_names = tuple([an for an in arg_names if an not in defaults_dict])
+            arg_names = tuple(an for an in arg_names if an not in defaults_dict)
         return arg_names
 
     def add_arg(self, arg_name, default=NO_DEFAULT, kwonly=False):
@@ -998,10 +997,9 @@ class FunctionBuilder:
                 self.kwonlydefaults.pop(arg_name, None)
         else:
             d_dict.pop(arg_name, None)
-            self.defaults = tuple([d_dict[a] for a in args if a in d_dict])
+            self.defaults = tuple(d_dict[a] for a in args if a in d_dict)
             if arg_name in self.posonlyargs:
                 self.posonlyargs.remove(arg_name)
-        return
 
     def _compile(self, src, execdict):
 

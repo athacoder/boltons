@@ -551,7 +551,6 @@ def iter_find_files(directory, patterns, ignored=None, include_dirs=False, max_d
                     continue
                 filename = os.path.join(root, basename)
                 yield filename
-    return
 
 
 def copy_tree(src, dst, symlinks=False, ignore=None):

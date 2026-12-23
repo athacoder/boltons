@@ -72,7 +72,6 @@ def pdb_on_signal(signalnum=None):
         pdb_on_signal(signalnum)  # use 'u' to find your code and 'h' for help
 
     signal.signal(signalnum, pdb_int_handler)
-    return
 
 
 def pdb_on_exception(limit=100):
@@ -103,7 +102,6 @@ def pdb_on_exception(limit=100):
         pdb.post_mortem(exc_tb)
 
     sys.excepthook = pdb_excepthook
-    return
 
 _repr_obj = Repr()
 _repr_obj.maxstring = 50
@@ -135,7 +133,6 @@ def trace_print_hook(event, label, obj, attr_name,
             tmpl += ' -> %s'
             fargs += (brief_repr(result),)
     print(tmpl % fargs)
-    return
 
 
 def wrap_trace(obj, hook=trace_print_hook,
@@ -241,13 +238,11 @@ def wrap_trace(obj, hook=trace_print_hook,
         type(obj).__setattr__(obj, attr_name, value)
         if do_set:
             hook('set', label, obj, attr_name, (value,), {})
-        return
 
     def __delattr__(self, attr_name):
         type(obj).__delattr__(obj, attr_name)
         if do_del:
             hook('del', label, obj, attr_name, (), {})
-        return
 
     attrs = {}
     for attr_name in dir(obj):

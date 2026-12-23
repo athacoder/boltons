@@ -670,7 +670,6 @@ class DummyFile:
     def truncate(self):
         if self.closed:
             raise ValueError('I/O operation on a closed file')
-        return
 
     def write(self, string):
         if self.closed:

@@ -301,7 +301,6 @@ class BarrelList(list):
             tmp[start:stop] = sequence
             self.lists[:] = [tmp]
         self._balance_list(0)
-        return
 
     def __repr__(self):
         return f'{self.__class__.__name__}({list(self)!r})'

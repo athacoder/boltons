@@ -474,7 +474,6 @@ class BufferedSocket:
         "Send the contents of the internal send buffer."
         with self._send_lock:
             self.send(b'')
-        return
 
     def buffer(self, data):
         "Buffer *data* bytes for the next send operation."

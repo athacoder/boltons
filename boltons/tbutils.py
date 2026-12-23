@@ -494,7 +494,6 @@ class ContextualCallpoint(Callpoint):
             except Exception:
                 surrogate = '<unprintable %s object>' % type(v).__name__
                 local_reprs[k] = surrogate
-        return
 
     def to_dict(self):
         """

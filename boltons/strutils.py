@@ -698,7 +698,6 @@ def iter_splitlines(text):
     tail = text[prev_end:]
     if tail:
         yield tail
-    return
 
 
 def indent(text, margin, newline='\n', key=bool):

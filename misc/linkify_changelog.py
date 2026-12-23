@@ -15,7 +15,6 @@ def sub_member_match(match):
     url = BASE_RTD_URL + mod_name + '.html#boltons.' + full_name
     ret = f'[{full_name}][{full_name}]'
     URL_MAP[full_name] = url
-    # print ret
     return ret
 
 
@@ -26,7 +25,6 @@ def sub_issue_match(match):
     link_url = BASE_ISSUES_URL + issue_num
     ret = f'[{link_text}][{link_target}]'
     URL_MAP[link_target] = link_url
-    # print ret
     return ret
 
 

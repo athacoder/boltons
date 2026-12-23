@@ -241,7 +241,6 @@ def wrap_trace(obj, hook=trace_print_hook,
         type(obj).__setattr__(obj, attr_name, value)
         if do_set:
             hook('set', label, obj, attr_name, (value,), {})
-        return
 
     def __delattr__(self, attr_name):
         type(obj).__delattr__(obj, attr_name)

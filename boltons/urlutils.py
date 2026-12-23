@@ -582,7 +582,6 @@ class URL:
     def path(self, path_text):
         self.path_parts = tuple([unquote(p) if '%' in p else p
                                  for p in to_unicode(path_text).split('/')])
-        return
 
     @property
     def uses_netloc(self):

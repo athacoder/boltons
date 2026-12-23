@@ -555,7 +555,7 @@ class MultiFileReader:
         if all([is_text_fileobj(f) for f in fileobjs]):
             # codecs.open and io.TextIOBase
             self._joiner = ''
-        elif any([is_text_fileobj(f) for f in fileobjs]):
+        elif any(is_text_fileobj(f) for f in fileobjs):
             raise ValueError('All arguments to MultiFileReader must handle'
                              ' bytes OR text, not a mix')
         else:

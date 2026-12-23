@@ -316,7 +316,6 @@ def unquote_to_bytes(string):
     bits = string.split(b'%')
     if len(bits) == 1:
         return string
-    # import pdb;pdb.set_trace()
     res = [bits[0]]
     append = res.append
 

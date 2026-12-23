@@ -72,7 +72,6 @@ def pdb_on_signal(signalnum=None):
         pdb_on_signal(signalnum)  # use 'u' to find your code and 'h' for help
 
     signal.signal(signalnum, pdb_int_handler)
-    return
 
 
 def pdb_on_exception(limit=100):

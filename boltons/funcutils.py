@@ -1001,7 +1001,6 @@ class FunctionBuilder:
             self.defaults = tuple([d_dict[a] for a in args if a in d_dict])
             if arg_name in self.posonlyargs:
                 self.posonlyargs.remove(arg_name)
-        return
 
     def _compile(self, src, execdict):
 

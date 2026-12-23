@@ -66,7 +66,6 @@ def bench():
         print(' > ran %d loops of %d items each, best time: %g ms, median time: %g ms' % (times, size, best_msecs, median_msecs))
 
     print()
-    return
 
 
 def _do_setitem(target_dict):

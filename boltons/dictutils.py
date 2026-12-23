@@ -973,7 +973,6 @@ class ManyToMany:
         else:
             for key, val in iterable:
                 self.add(key, val)
-        return
 
     def add(self, key, val):
         hash(val)  # validate before creating the key's set

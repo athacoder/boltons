@@ -66,7 +66,6 @@ def bench():
         print(' > ran %d loops of %d items each, best time: %g ms, median time: %g ms' % (times, size, best_msecs, median_msecs))
 
     print()
-    return
 
 
 def _do_setitem(target_dict):
@@ -75,19 +74,19 @@ def _do_setitem(target_dict):
 
 
 def _do_iteritems(target_dict):
-    [_ for _ in target_dict.iteritems()]
+    list(target_dict.iteritems())
 
 
 def _do_iterkeys(target_dict):
-    [_ for _ in target_dict.iterkeys()]
+    list(target_dict.iterkeys())
 
 
 def _do_multi_iteritems(target_dict):
-    [_ for _ in target_dict.iteritems(multi=True)]
+    list(target_dict.iteritems(multi=True))
 
 
 def _do_multi_iterkeys(target_dict):
-    [_ for _ in target_dict.iterkeys(multi=True)]
+    list(target_dict.iterkeys(multi=True))
 
 
 def _do_getitem(target_dict):

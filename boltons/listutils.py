@@ -147,7 +147,6 @@ class BarrelList(list):
                 list_idx, rel_idx = self._translate_index(index)
             self.lists[list_idx].insert(rel_idx, item)
             self._balance_list(list_idx)
-        return
 
     def append(self, item):
         self.lists[-1].append(item)
@@ -272,7 +271,7 @@ class BarrelList(list):
 
     def __setitem__(self, index, item):
         try:
-            start, stop, step = index.start, index.stop, index.step
+            _, _, _ = index.start, index.stop, index.step
         except AttributeError:
             index = operator.index(index)
         else:
@@ -301,7 +300,6 @@ class BarrelList(list):
             tmp[start:stop] = sequence
             self.lists[:] = [tmp]
         self._balance_list(0)
-        return
 
     def __repr__(self):
         return f'{self.__class__.__name__}({list(self)!r})'

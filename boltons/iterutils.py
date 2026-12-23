@@ -357,7 +357,6 @@ def chunked_iter(src, size, **kw):
         if lc < size and do_fill:
             cur_chunk[lc:] = [fill_val] * (size - lc)
         yield postprocess(cur_chunk)
-    return
 
 
 def chunked_filter(src, size, key=None):

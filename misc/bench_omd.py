@@ -75,7 +75,7 @@ def _do_setitem(target_dict):
 
 
 def _do_iteritems(target_dict):
-    [_ for _ in target_dict.iteritems()]
+    list(target_dict.iteritems())
 
 
 def _do_iterkeys(target_dict):

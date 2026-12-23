@@ -519,7 +519,6 @@ class URL:
         self.fragment = (unquote(ud['fragment'])
                          if '%' in (ud['fragment'] or _e) else ud['fragment'] or _e)
         # TODO: possibly use None as marker for empty vs missing
-        return
 
     @classmethod
     def from_parts(cls, scheme=None, host=None, path_parts=(), query_params=(),

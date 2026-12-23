@@ -474,13 +474,11 @@ class BufferedSocket:
         "Send the contents of the internal send buffer."
         with self._send_lock:
             self.send(b'')
-        return
 
     def buffer(self, data):
         "Buffer *data* bytes for the next send operation."
         with self._send_lock:
             self.sbuf.append(data)
-        return
 
     # # #
     # # # Passing through some socket basics
@@ -572,7 +570,6 @@ class BufferedSocket:
                 self.rbuf_unconsumed = self.rbuf
                 self.sbuf[:] = []
                 self.sock.close()
-        return
 
     def shutdown(self, how):
         """Convenience method which passes through to the wrapped socket's
@@ -588,7 +585,6 @@ class BufferedSocket:
         with self._recv_lock:
             with self._send_lock:
                 self.sock.shutdown(how)
-        return
 
     # end BufferedSocket
 

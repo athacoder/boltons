@@ -310,7 +310,6 @@ class LRI(dict):
                         setitem(k, v)
             for k in F:
                 setitem(k, F[k])
-            return
 
     def __ior__(self, other):
         self.update(other)

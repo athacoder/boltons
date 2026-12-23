@@ -434,7 +434,6 @@ class AtomicSaver:
             except OSError:
                 self.part_file.close()
                 raise
-        return
 
     def setup(self):
         """Called on context manager entry (the :keyword:`with` statement),

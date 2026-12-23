@@ -313,7 +313,6 @@ class OrderedMultiDict(dict):
                 self_add(k, v)
         for k in F:
             self[k] = F[k]
-        return
 
     def update_extend(self, E, **F):
         """Add items from a dictionary, iterable, and/or keyword
@@ -377,7 +376,7 @@ class OrderedMultiDict(dict):
         return False
 
     def __ne__(self, other):
-        return not (self == other)
+        return not self.__eq__(other)
 
     def __ior__(self, other):
         self.update(other)
@@ -926,7 +925,6 @@ class ManyToMany:
             self.inv = self.__class__((_PAIRING, self))
             if items:
                 self.update(items)
-        return
 
     def get(self, key, default=frozenset()):
         try:
@@ -973,7 +971,6 @@ class ManyToMany:
         else:
             for key, val in iterable:
                 self.add(key, val)
-        return
 
     def add(self, key, val):
         hash(val)  # validate before creating the key's set

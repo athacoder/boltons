@@ -342,7 +342,6 @@ class IndexedSet(MutableSet):
                     break
             else:
                 yield k
-        return
 
     def difference(self, *others):
         "difference(*others) -> get a new set with elements not in others"

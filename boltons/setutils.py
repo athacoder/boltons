@@ -324,7 +324,6 @@ class IndexedSet(MutableSet):
                     break
             else:
                 yield k
-        return
 
     def intersection(self, *others):
         "intersection(*others) -> get a set with overlap of this and others"

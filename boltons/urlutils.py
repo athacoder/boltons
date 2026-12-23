@@ -1281,7 +1281,7 @@ class OrderedMultiDict(dict):
         return False
 
     def __ne__(self, other):
-        return not (self == other)
+        return not self.__eq__(other)
 
     def __ior__(self, other):
         self.update(other)

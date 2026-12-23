@@ -648,7 +648,6 @@ class URL:
         if with_case:
             self.scheme = self.scheme.lower()
             self.host = self.host.lower()
-        return
 
     def navigate(self, dest):
         """Factory method that returns a _new_ :class:`URL` based on a given

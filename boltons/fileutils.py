@@ -319,7 +319,6 @@ else:
         else:
             os.link(src, dst)
             os.unlink(src)
-        return
 
 
 _atomic_rename = atomic_rename  # backwards compat

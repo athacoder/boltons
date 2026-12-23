@@ -15,7 +15,6 @@ def sub_member_match(match):
     url = BASE_RTD_URL + mod_name + '.html#boltons.' + full_name
     ret = f'[{full_name}][{full_name}]'
     URL_MAP[full_name] = url
-    # print ret
     return ret
 
 

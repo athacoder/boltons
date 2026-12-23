@@ -305,7 +305,6 @@ if os.name == 'nt':
             replace(src, dst)
         else:
             os.rename(src, dst)
-        return
 else:
     # wrapper func for cross compat + docs
     def replace(src, dst):

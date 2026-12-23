@@ -391,7 +391,6 @@ def chunked_filter(src, size, key=None):
         for item, keep in zip(chunk, allowed):
             if keep:
                 yield item
-    return
 
 
 def chunk_ranges(input_size, chunk_size, input_offset=0, overlap_size=0, align=False):

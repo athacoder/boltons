@@ -26,7 +26,6 @@ def sub_issue_match(match):
     link_url = BASE_ISSUES_URL + issue_num
     ret = f'[{link_text}][{link_target}]'
     URL_MAP[link_target] = link_url
-    # print ret
     return ret
 
 
